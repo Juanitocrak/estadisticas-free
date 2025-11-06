@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjeta de Alok - Free Fire</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dark-mode">
+    <div class="particles" id="particles"></div>
+    
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">🔥</div>
+            <h1 class="logo-text">FREE FIRE CARDS</h1>
+        </div>
+        <button id="theme-toggle" class="theme-toggle">
+            <i class="fas fa-sun"></i>
+            <span>MODO CLARO</span>
+        </button>
+    </header>
+
+    <main class="main-container">
+        <div class="character-card">
+            <!-- Encabezado de la tarjeta -->
+            <div class="card-header">
+                <div class="header-overlay"></div>
+                <div class="character-badge">LEGENDARIO</div>
+                <div class="level-badge">NIVEL 95</div>
+            </div>
+
+            <!-- Cuerpo de la tarjeta -->
+            <div class="card-body">
+                <div class="character-circle">
+                    <img src="img/9a3ca2528467d74350fef1d848e2a683.jpg" alt="Alok" class="character-img">
+                    <div class="character-glow"></div>
+                </div>
+                
+                <h2 class="character-name">ALOK</h2>
+                <p class="character-role">DJ & PERSONAJE DE APOYO</p>
+                
+                <div class="ability-section">
+                    <div class="ability-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div class="ability-info">
+                        <h4>DROP THE BEAT</h4>
+                        <p>Crea un aura de 5m que aumenta la velocidad de movimiento en 10% y restaura 5 HP/s durante 5 segundos</p>
+                    </div>
+                </div>
+
+                <!-- Estadísticas interactivas -->
+                <div class="stats-section">
+                    <h3 class="stats-title">ESTADÍSTICAS</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-header">
+                                <i class="fas fa-bolt"></i>
+                                <span class="stat-name">DAÑO</span>
+                            </div>
+                            <div class="stat-controls">
+                                <button class="control-btn minus-btn" data-stat="damage">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <div class="stat-value" id="damage-value">85</div>
+                                <button class="control-btn plus-btn" data-stat="damage">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                            <div class="stat-bar">
+                                <div class="stat-progress" id="damage-bar" style="width: 85%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="stat-item">
+                            <div class="stat-header">
+                                <i class="fas fa-shield-alt"></i>
+                                <span class="stat-name">DEFENSA</span>
+                            </div>
+                            <div class="stat-controls">
+                                <button class="control-btn minus-btn" data-stat="defense">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <div class="stat-value" id="defense-value">70</div>
+                                <button class="control-btn plus-btn" data-stat="defense">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                            <div class="stat-bar">
+                                <div class="stat-progress" id="defense-bar" style="width: 70%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="stat-item">
+                            <div class="stat-header">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <span class="stat-name">MOVILIDAD</span>
+                            </div>
+                            <div class="stat-controls">
+                                <button class="control-btn minus-btn" data-stat="mobility">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <div class="stat-value" id="mobility-value">90</div>
+                                <button class="control-btn plus-btn" data-stat="mobility">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                            <div class="stat-bar">
+                                <div class="stat-progress" id="mobility-bar" style="width: 90%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="stat-item">
+                            <div class="stat-header">
+                                <i class="fas fa-heart"></i>
+                                <span class="stat-name">VIDA</span>
+                            </div>
+                            <div class="stat-controls">
+                                <button class="control-btn minus-btn" data-stat="health">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <div class="stat-value" id="health-value">75</div>
+                                <button class="control-btn plus-btn" data-stat="health">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                            <div class="stat-bar">
+                                <div class="stat-progress" id="health-bar" style="width: 75%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pie de la tarjeta -->
+            <div class="card-footer">
+                <div class="footer-stats">
+                    <div class="footer-stat">
+                        <div class="footer-value" id="total-power">320</div>
+                        <div class="footer-label">PODER TOTAL</div>
+                    </div>
+                    <div class="footer-stat">
+                        <div class="footer-value" id="modified-stats">0</div>
+                        <div class="footer-label">ESTADÍSTICAS MODIFICADAS</div>
+                    </div>
+                </div>
+                
+                <div class="footer-actions">
+                    <button class="action-btn btn-reset" id="reset-btn">
+                        <i class="fas fa-redo"></i>
+                        REINICIAR
+                    </button>
+                    <button class="action-btn btn-save" id="save-btn">
+                        <i class="fas fa-save"></i>
+                        GUARDAR
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel de información adicional -->
+        <div class="info-panel">
+            <div class="info-card">
+                <h3>INFORMACIÓN DEL PERSONAJE</h3>
+                <div class="info-content">
+                    <div class="info-item">
+                        <i class="fas fa-calendar"></i>
+                        <span>LANZAMIENTO: 2019</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-star"></i>
+                        <span>RAREZA: LEGENDARIO</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-users"></i>
+                        <span>TIPO: APOYO EN EQUIPO</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <span>DURACIÓN HABILIDAD: 5s</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skills-card">
+                <h3>HABILIDADES ESPECIALES</h3>
+                <div class="skills-list">
+                    <div class="skill-item">
+                        <div class="skill-icon">🎵</div>
+                        <div class="skill-info">
+                            <div class="skill-name">AURA MUSICAL</div>
+                            <div class="skill-desc">Aumenta velocidad de aliados</div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">❤️</div>
+                        <div class="skill-info">
+                            <div class="skill-name">REGENERACIÓN</div>
+                            <div class="skill-desc">Cura 5 HP por segundo</div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">⚡</div>
+                        <div class="skill-info">
+                            <div class="skill-name">IMPULSO RÁPIDO</div>
+                            <div class="skill-desc">+10% velocidad de movimiento</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2023 FREE FIRE CHARACTER CARDS | PROYECTO 5 - TARJETA INTERACTIVA</p>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
